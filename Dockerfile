@@ -1,6 +1,6 @@
 # The compiler runs on the build machine and cross-compiles, because compiling
 # under emulation for another architecture is very slow.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
 ARG TARGETOS TARGETARCH
 WORKDIR /src
 COPY go.mod ./
