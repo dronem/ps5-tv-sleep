@@ -9,7 +9,7 @@ COPY internal ./internal
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w" -o /ps5-tv-sleep ./cmd/ps5-tv-sleep
 
-FROM alpine:3.22
+FROM alpine:3.24
 RUN apk add --no-cache android-tools \
     && adduser -D -h /data app \
     && mkdir /data/.android \
